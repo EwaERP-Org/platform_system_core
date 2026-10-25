@@ -215,12 +215,14 @@ cc_library_host_static {
         windows: {
             enabled: true,
             srcs: [
-                "client/usb_windows.cpp",
+                // EWA OS: no USB on Windows (TCP only), so no AdbWinApi.dll and no libusb
+                "client/usb_windows_none.cpp",
                 "sysdeps_win32.cpp",
                 "sysdeps/win32/errno.cpp",
                 "sysdeps/win32/stat.cpp",
             ],
-            shared_libs: ["AdbWinApi"],
+            exclude_srcs: ["client/usb_libusb.cpp"],
+            exclude_static_libs: ["libusb"],
         },
     },
 
@@ -352,10 +354,8 @@ cc_binary_host {
         windows: {
             enabled: true,
             ldflags: ["-municode"],
-            shared_libs: ["AdbWinApi"],
-            required: [
-                "AdbWinUsbApi",
-            ],
+            // EWA OS: no USB on Windows (TCP only), so no AdbWinApi.dll and no libusb
+            exclude_static_libs: ["libusb"],
         },
     },
 }
@@ -820,7 +820,8 @@ cc_library_host_static {
     target: {
         windows: {
             enabled: true,
-            shared_libs: ["AdbWinApi"],
+            // EWA OS: no USB on Windows (TCP only)
+            exclude_static_libs: ["libusb"],
         },
     },
 }
