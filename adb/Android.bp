@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by EWA ERP, 2026-10: adb: no USB on Windows.
+
 cc_defaults {
     name: "adb_defaults",
 
